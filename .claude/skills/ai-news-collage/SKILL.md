@@ -18,7 +18,13 @@ description: 최근 24시간 AI 산업 뉴스를 The Economist·NYT 등 탑티�
 - Tier 1 보완 (Tier 1만으로 10건이 안 될 때): Financial Times, Wall Street Journal, Reuters, Bloomberg
 - 그 외 매체는 쓰지 않는다. 10건을 못 채우면 **억지로 채우지 말고** 부족한 수와 이유를 HTML 하단과 답변에 밝힌다.
 
-**수집 방법 (2026-12-17 테스트로 확인됨)**
+**수집 경로 0순위: `feeds.json`**
+- 저장소 루트에 `feeds.json`이 있으면(GitHub Actions 매일 06:00 KST 실행) 그것만 후보로 쓴다. `scripts/fetch_feeds.py`가 두 매체 RSS 23개에서 최근 36시간 AI 관련 기사를 미리 걸러 둔 파일이다.
+- 로컬에서도 `py scripts/fetch_feeds.py feeds.json 36`으로 같은 파일을 만들 수 있다.
+- 후보에는 키워드 오탐(AI와 무관한 기사)이 섞일 수 있다. 제목과 설명을 보고 직접 거른다. `counts`가 0인 매체와 `errors`에 있는 피드 실패 내역은 푸터의 수집 한계에 그대로 적는다.
+- 파일명과 기준 날짜는 실행 프롬프트가 준 값을 그대로 쓴다(KST 날짜).
+
+**수집 방법 (feeds.json이 없을 때 · 2026-12-17 테스트로 확인됨)**
 - ❌ WebSearch의 `allowed_domains`에 nytimes.com·economist.com·reuters.com·ft.com·wsj.com을 넣으면 400 에러가 난다. 쓰지 말 것.
 - ❌ 두 매체 기사·섹션 페이지는 브라우저로 열어도 DataDome CAPTCHA가 뜬다. CAPTCHA는 우회하지 않는다.
 - ✅ **공식 RSS는 열린다.** 브라우저 도구로 RSS 하나를 연 뒤(`attestation: user_requested_site`), 같은 출처에서 `javascript_tool`의 fetch+DOMParser로 여러 피드를 한 번에 파싱한다. 결과는 제목·링크·pubDate·description만 남긴다.

@@ -1,0 +1,66 @@
+name: Daily AI News Collage
+
+on:
+  schedule:
+    # 매일 06:00 KST (= 전날 21:00 UTC). GitHub 스케줄은 수 분~수십 분 늦게 시작될 수 있다.
+    - cron: "0 21 * * *"
+  workflow_dispatch: {}   # Actions 탭에서 수동 실행(테스트용)
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: daily-ai-news
+  cancel-in-progress: false
+
+jobs:
+  collage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set KST date
+        id: date
+        run: echo "today=$(TZ=Asia/Seoul date +%F)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch RSS candidates (NYT · Economist, last 36h)
+        run: python scripts/fetch_feeds.py feeds.json 36
+
+      - name: Build collage with Claude (ai-news-collage skill)
+        uses: anthropics/claude-code-action@v1
+        with:
+          # 둘 중 하나만 등록하면 된다: API 키(종량제) 또는 `claude setup-token`으로 만든 구독 토큰
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            .claude/skills/ai-news-collage/SKILL.md 스킬을 그대로 따라 실행한다. 지금은 GitHub Actions 무인 실행이다.
+            - 기사 후보는 ./feeds.json 에만 있다(이미 수집됨). 브라우저·웹 검색으로 NYT/Economist에 접속하지 않는다.
+            - 배경 확인이 꼭 필요할 때만 WebSearch를 쓴다(도메인 필터 없이).
+            - 기준 날짜: ${{ steps.date.outputs.today }} (KST)
+            - 출력 파일: ./ai-news-collage-${{ steps.date.outputs.today }}.html  ← 이 이름 그대로, 저장소 루트에 저장
+            - 다른 파일은 수정하지 않는다. git 명령은 실행하지 않는다(커밋은 다음 단계가 한다).
+          claude_args: >-
+            --max-turns 40
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch"
+
+      - name: Verify output
+        run: |
+          f="ai-news-collage-${{ steps.date.outputs.today }}.html"
+          test -s "$f" || { echo "::error::$f was not created"; exit 1; }
+          grep -q '<!-- TILES -->' "$f" || { echo "::error::$f is missing the TILES block"; exit 1; }
+          echo "tiles: $(grep -c 'class="tile ' "$f")"
+
+      - name: Commit & push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "ai-news-collage-${{ steps.date.outputs.today }}.html"
+          git diff --cached --quiet && { echo "no changes"; exit 0; }
+          git commit -m "AI news collage ${{ steps.date.outputs.today }}"
+          git push
