@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 뉴스 콜라주 · 2026-12-17</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Noto+Serif+KR:wght@500;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3ede1; --ink:#1b1a17; --muted:#6b645a; --line:#d9cfbd;
+    --eco:#E3120B; --nyt:#121212; --other:#1f3a5f;
+    --c-capital:#2f6b4f; --c-reg:#8a3b12; --c-infra:#3b4c8a; --c-big:#5a2d82; --c-apply:#0f6e7a; --c-soc:#7a5a0f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;
+    background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:4px 4px}
+  header{max-width:1280px;margin:0 auto;padding:40px 24px 16px;border-bottom:3px double var(--ink)}
+  .kicker{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  h1{font-family:"Playfair Display","Noto Serif KR",Georgia,serif;font-weight:900;font-size:clamp(36px,6vw,72px);line-height:1;margin:8px 0 12px}
+  h1 span{font-family:"Noto Serif KR",serif;font-size:.45em;font-weight:700;display:block;margin-top:8px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--muted)}
+  .meta b{color:var(--ink)}
+  .legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .chip{font-size:11px;font-weight:700;color:#fff;padding:3px 8px;border-radius:2px}
+
+  main{max-width:1280px;margin:0 auto;padding:32px 24px 16px;display:grid;
+    grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(220px,auto);grid-auto-flow:dense;gap:22px}
+  .tile{position:relative;display:flex;flex-direction:column;background:#fffdf8;color:inherit;text-decoration:none;
+    padding:22px 20px 18px;border:1px solid var(--line);box-shadow:0 2px 0 rgba(0,0,0,.05),0 10px 24px -12px rgba(0,0,0,.25);
+    transform:rotate(var(--r,0deg));transition:transform .25s ease,box-shadow .25s ease;border-top:6px solid var(--accent)}
+  .tile:hover,.tile:focus-visible{transform:rotate(0) scale(1.02);z-index:2;box-shadow:0 18px 40px -14px rgba(0,0,0,.35);outline:none}
+  .tile::before{content:"";position:absolute;top:-16px;left:50%;width:90px;height:24px;transform:translateX(-50%) rotate(var(--tr,-3deg));
+    background:rgba(233,215,160,.75);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .tile.big{grid-column:span 2;grid-row:span 2}
+  .tile.wide{grid-column:span 2}
+  .tile.eco{--accent:var(--eco)} .tile.nyt{--accent:var(--nyt)} .tile.other{--accent:var(--other)}
+  .rank{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:44px;line-height:.8;color:var(--cat);opacity:.9}
+  .big .rank{font-size:96px}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
+  .src{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-align:right}
+  .src small{display:block;font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)}
+  .cat{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--cat);padding:2px 7px;margin-bottom:8px;align-self:flex-start}
+  .ko{font-family:"Noto Serif KR",serif;font-weight:900;font-size:19px;line-height:1.35;margin:0 0 4px}
+  .big .ko{font-size:30px}
+  .en{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:13px;color:var(--muted);margin:0 0 10px}
+  .big .en{font-size:16px}
+  ul.sum{margin:0 0 12px;padding-left:18px;font-size:13.5px;line-height:1.6}
+  .big ul.sum{font-size:15px}
+  .so{margin-top:auto;font-size:13px;line-height:1.5;background:color-mix(in srgb,var(--cat) 9%,#fff);border-left:3px solid var(--cat);padding:8px 10px}
+  .so b{color:var(--cat)}
+  .capital{--cat:var(--c-capital)} .reg{--cat:var(--c-reg)} .infra{--cat:var(--c-infra)}
+  .bigtech{--cat:var(--c-big)} .apply{--cat:var(--c-apply)} .soc{--cat:var(--c-soc)}
+
+  footer{max-width:1280px;margin:16px auto 48px;padding:20px 24px;border-top:3px double var(--ink);font-size:12.5px;color:var(--muted);line-height:1.7}
+  footer h2{font-family:"Noto Serif KR",serif;font-size:15px;color:var(--ink);margin:12px 0 4px}
+  footer ol{padding-left:20px;margin:4px 0} footer a{color:var(--ink)}
+  .warn{background:#fff6e0;border:1px dashed #c9a74a;padding:10px 12px;color:#5a4a1c}
+
+  @media (max-width:1000px){main{grid-template-columns:repeat(2,1fr)} .tile.big{grid-row:span 1}}
+  @media (max-width:720px){main{grid-template-columns:1fr} .tile,.tile.big,.tile.wide{grid-column:auto;grid-row:auto;transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">Daily AI Industry Collage · Tier-1 Press</div>
+  <h1>AI 뉴스 콜라주<span>최근 24~36시간 · 10선</span></h1>
+  <div class="meta">
+    <div>기준 <b>2026-12-17 (목) 16:00 KST</b></div>
+    <div>수집 범위 <b>12-16 04:00 ~ 12-17 16:00 KST</b></div>
+    <div>매체 분포 <b>NYT 10 · The Economist 0</b></div>
+  </div>
+  <div class="legend">
+    <span class="chip" style="background:var(--c-infra)">인프라·칩</span>
+    <span class="chip" style="background:var(--c-reg)">규제·법률</span>
+    <span class="chip" style="background:var(--c-apply)">산업적용</span>
+    <span class="chip" style="background:var(--c-big)">빅테크</span>
+    <span class="chip" style="background:var(--c-soc)">사회·보안</span>
+  </div>
+</header>
+
+<main>
+<!-- TILES -->
+<!-- /TILES -->
+</main>
+
+<footer>
+  <div class="warn"><b>수집 한계</b> · ① 같은 기간 The Economist 13개 섹션 RSS에서 AI 직접 기사는 0건이었다(사이버보안·빅테크 규제 기사는 있었으나 AI 주제가 아니어서 제외). 그래서 10건 모두 NYT다. ② 두 매체 본문은 봇 차단(CAPTCHA)과 페이월 때문에 읽지 못했다. 요약은 RSS 제목·리드와, 01번은 로이터 보도를 인용한 2차 보도 범위에 한정한다. ③ 'So what'은 편집자 해석이며 기사 내용이 아니다.</div>
+  <h2>출처</h2>
+  <ol><!-- SOURCES --></ol>
+</footer>
+</body>
+</html>

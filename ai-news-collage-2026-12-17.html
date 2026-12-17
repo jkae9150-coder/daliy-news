@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 뉴스 콜라주 · 2026-12-17</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Noto+Serif+KR:wght@500;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3ede1; --ink:#1b1a17; --muted:#6b645a; --line:#d9cfbd;
+    --eco:#E3120B; --nyt:#121212; --other:#1f3a5f;
+    --c-capital:#2f6b4f; --c-reg:#8a3b12; --c-infra:#3b4c8a; --c-big:#5a2d82; --c-apply:#0f6e7a; --c-soc:#7a5a0f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;
+    background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:4px 4px}
+  header{max-width:1280px;margin:0 auto;padding:40px 24px 16px;border-bottom:3px double var(--ink)}
+  .kicker{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  h1{font-family:"Playfair Display","Noto Serif KR",Georgia,serif;font-weight:900;font-size:clamp(36px,6vw,72px);line-height:1;margin:8px 0 12px}
+  h1 span{font-family:"Noto Serif KR",serif;font-size:.45em;font-weight:700;display:block;margin-top:8px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--muted)}
+  .meta b{color:var(--ink)}
+  .legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .chip{font-size:11px;font-weight:700;color:#fff;padding:3px 8px;border-radius:2px}
+
+  main{max-width:1280px;margin:0 auto;padding:32px 24px 16px;display:grid;
+    grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(220px,auto);grid-auto-flow:dense;gap:22px}
+  .tile{position:relative;display:flex;flex-direction:column;background:#fffdf8;color:inherit;text-decoration:none;
+    padding:22px 20px 18px;border:1px solid var(--line);box-shadow:0 2px 0 rgba(0,0,0,.05),0 10px 24px -12px rgba(0,0,0,.25);
+    transform:rotate(var(--r,0deg));transition:transform .25s ease,box-shadow .25s ease;border-top:6px solid var(--accent)}
+  .tile:hover,.tile:focus-visible{transform:rotate(0) scale(1.02);z-index:2;box-shadow:0 18px 40px -14px rgba(0,0,0,.35);outline:none}
+  .tile::before{content:"";position:absolute;top:-16px;left:50%;width:90px;height:24px;transform:translateX(-50%) rotate(var(--tr,-3deg));
+    background:rgba(233,215,160,.75);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .tile.big{grid-column:span 2;grid-row:span 2}
+  .tile.wide{grid-column:span 2}
+  .tile.eco{--accent:var(--eco)} .tile.nyt{--accent:var(--nyt)} .tile.other{--accent:var(--other)}
+  .rank{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:44px;line-height:.8;color:var(--cat);opacity:.9}
+  .big .rank{font-size:96px}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
+  .src{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-align:right}
+  .src small{display:block;font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)}
+  .cat{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--cat);padding:2px 7px;margin-bottom:8px;align-self:flex-start}
+  .ko{font-family:"Noto Serif KR",serif;font-weight:900;font-size:19px;line-height:1.35;margin:0 0 4px}
+  .big .ko{font-size:30px}
+  .en{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:13px;color:var(--muted);margin:0 0 10px}
+  .big .en{font-size:16px}
+  ul.sum{margin:0 0 12px;padding-left:18px;font-size:13.5px;line-height:1.6}
+  .big ul.sum{font-size:15px}
+  .so{margin-top:auto;font-size:13px;line-height:1.5;background:color-mix(in srgb,var(--cat) 9%,#fff);border-left:3px solid var(--cat);padding:8px 10px}
+  .so b{color:var(--cat)}
+  .capital{--cat:var(--c-capital)} .reg{--cat:var(--c-reg)} .infra{--cat:var(--c-infra)}
+  .bigtech{--cat:var(--c-big)} .apply{--cat:var(--c-apply)} .soc{--cat:var(--c-soc)}
+
+  footer{max-width:1280px;margin:16px auto 48px;padding:20px 24px;border-top:3px double var(--ink);font-size:12.5px;color:var(--muted);line-height:1.7}
+  footer h2{font-family:"Noto Serif KR",serif;font-size:15px;color:var(--ink);margin:12px 0 4px}
+  footer ol{padding-left:20px;margin:4px 0} footer a{color:var(--ink)}
+  .warn{background:#fff6e0;border:1px dashed #c9a74a;padding:10px 12px;color:#5a4a1c}
+
+  @media (max-width:1000px){main{grid-template-columns:repeat(2,1fr)} .tile.big{grid-row:span 1}}
+  @media (max-width:720px){main{grid-template-columns:1fr} .tile,.tile.big,.tile.wide{grid-column:auto;grid-row:auto;transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">Daily AI Industry Collage · Tier-1 Press</div>
+  <h1>AI 뉴스 콜라주<span>최근 24~36시간 · 10선</span></h1>
+  <div class="meta">
+    <div>기준 <b>2026-12-17 (목) 16:00 KST</b></div>
+    <div>수집 범위 <b>12-16 04:00 ~ 12-17 16:00 KST</b></div>
+    <div>매체 분포 <b>NYT 10 · The Economist 0</b></div>
+  </div>
+  <div class="legend">
+    <span class="chip" style="background:var(--c-infra)">인프라·칩</span>
+    <span class="chip" style="background:var(--c-reg)">규제·법률</span>
+    <span class="chip" style="background:var(--c-apply)">산업적용</span>
+    <span class="chip" style="background:var(--c-big)">빅테크</span>
+    <span class="chip" style="background:var(--c-soc)">사회·보안</span>
+  </div>
+</header>
+
+<main>
+<!-- TILES -->
+  <a class="tile nyt infra big" style="--r:-1deg;--tr:2deg" href="https://www.nytimes.com/2026/12/16/business/china-nvidia-ai-chips.html" target="_blank" rel="noopener">
+    <div class="top"><div class="rank">01</div><div class="src">The New York Times<small>12-17 11:54 KST</small></div></div>
+    <span class="cat">인프라·칩</span>
+    <h2 class="ko">엔비디아 칩 막힌 중국 AI 기업들, "총알받이 될까" 우려</h2>
+    <p class="en">Cut Off From Nvidia, China's A.I. Companies Fear Becoming 'Cannon Fodder'</p>
+    <ul class="sum">
+      <li>미국의 새 수출 제한으로 중국 AI 기업들이 엔비디아 칩 확보에 어려움을 겪고 있다.</li>
+      <li>중국 자체 칩 설계·제조 역량이 아직 수요를 메우지 못한다는 것이 현지 업계의 평가다.</li>
+      <li>앞서 로이터는 엔비디아가 수출 규정을 충족하는 일부 칩까지 중국 출하를 멈췄다고 보도했다(엔비디아 공식 확인 없음).</li>
+    </ul>
+    <div class="so"><b>So what</b> · AI 연산 자원이 지정학 변수로 굳어지고 있다. 클라우드 AI 단가·공급 안정성이 내년 도입 예산의 리스크 항목이 될 가능성.</div>
+  </a>
+
+  <a class="tile nyt reg wide" style="--r:1.2deg;--tr:-4deg" href="https://www.nytimes.com/2026/12/16/technology/ai-lawsuit-states-new-mexico.html" target="_blank" rel="noopener">
+    <div class="top"><div class="rank">02</div><div class="src">The New York Times<small>12-17 06:10 KST</small></div></div>
+    <span class="cat">규제·법률</span>
+    <h2 class="ko">미 여러 주, AI 기업에 "초위험 활동" 소송</h2>
+    <p class="en">States Sue A.I. Companies Over 'Ultrahazardous Activity'</p>
+    <ul class="sum">
+      <li>뉴멕시코 주도로 여러 주가 연방법원에 OpenAI·Anthropic 등을 상대로 소를 제기했다.</li>
+      <li>AI 개발을 핵무기에 빗대며, 법원이 더 안전한 개발을 강제해 달라고 요구했다.</li>
+      <li>"초위험 활동" 법리가 받아들여지면 개발사의 엄격책임 범위가 커진다.</li>
+    </ul>
+    <div class="so"><b>So what</b> · 개발사 책임이 커지면 약관·가격에 전가될 수 있다. AI 공급사 계약 시 책임·면책 조항을 지금부터 점검할 것.</div>
+  </a>
+
+  <a class="tile nyt apply wide" style="--r:-.8deg;--tr:3deg" href="https://www.nytimes.com/2026/12/15/world/asia/south-korea-ai-service.html" target="_blank" rel="noopener">
+    <div class="top"><div class="rank">03</div><div class="src">The New York Times<small>12-16 06:01 KST</small></div></div>
+    <span class="cat">산업적용</span>
+    <h2 class="ko">한국의 AI 경쟁 전략: 전 국민 무료 이용</h2>
+    <p class="en">South Korea's Plan to Keep Up in the A.I. Race: Free Access for Everyone</p>
+    <ul class="sum">
+      <li>한국이 국내에서 개발한 AI 에이전트를 전 국민에게 무료로 개방하는 방안을 추진한다.</li>
+      <li>미국·중국 선두 기업과 경쟁하려는 수년간의 국가 전략의 연장선이다.</li>
+    </ul>
+    <div class="so"><b>So what</b> · 국내 기업에 가장 직접적인 뉴스. 무료 국산 AI가 업무용으로 쓸 만한지, 데이터 보안 조건은 어떤지 파일럿으로 검증할 가치가 있다.</div>
+  </a>
+
+  <a class="tile nyt reg" style="--r:1.4deg;--tr:-2deg" href="https://www.nytimes.com/2026/12/16/technology/google-search-ai-schools.html" target="_blank" rel="noopener">
+    <div class="top"><div class="rank">04</div><div class="src">NYT<small>12-17 05:56 KST</small></div></div>
+    <span class="cat">규제·법률</span>
+    <h2 class="ko">구글, FTC와 10억 달러 합의… 학생은 AI 없는 검색 선택</h2>
+    <p class="en">Google Agrees to Pay $1 Billion and Let Students Search Online Without A.I.</p>
+    <ul class="sum">
+      <li>FTC 합의로 구글은 10억 달러를 내고, 학생이 AI 기능 없이 검색할 수 있게 한다.</li>
+      <li>규제 당국이 AI 기능의 '끄기 선택권'을 요구한 사례다.</li>
+    </ul>
+    <div class="so"><b>So what</b> · 검색 결과가 AI 요약 중심으로 바뀌는 흐름에 제동. 자사 콘텐츠의 검색 노출 전략은 두 경로 모두 고려해야 한다.</div>
+  </a>
+
+  <a class="tile nyt soc" style="--r:-1.5deg;--tr:4deg" href="https://www.nytimes.com/2026/12/16/technology/hackers-ai-cyberattack-ransom.html" target="_blank" rel="noopener">
+    <div class="top"><div class="rank">05</div><div class="src">NYT<small>12-16 23:15 KST</small></div></div>
+    <span class="cat">사회·보안</span>
+    <h2 class="ko">해커들, AI로 표적 찾고 민감정보 털어 협박</h2>
+    <p class="en">How Hackers Are Stealing Your Deepest Secrets</p>
+    <ul class="sum">
+      <li>공격자들이 AI로 취약한 표적을 고르고 약점이 될 정보를 뽑아낸다.</li>
+      <li>환자·소비자를 직접 협박하는 사례가 늘고 있다.</li>
+    </ul>
+    <div class="so"><b>So what</b> · 고객 데이터를 가진 모든 기업이 대상. 개인정보 보관 최소화와 유출 대응 시나리오를 점검할 시점.</div>
+  </a>
+
+  <a class="tile nyt infra" style="--r:.9deg;--tr:-3deg" href="https://www.nytimes.com/2026/12/16/technology/texas-chip-factory-tsmc-samsung.html" target="_blank" rel="noopener">
+    <div class="top"><div class="rank">06</div><div class="src">NYT<small>12-17 07:37 KST</small></div></div>
+    <span class="cat">인프라·칩</span>
+    <h2 class="ko">TSMC·삼성, 텍사스 반도체 공장 확장</h2>
+    <p class="en">Texas Flexes Its Computer Chip Muscle With TSMC and Samsung Expansion</p>
+    <ul class="sum">
+      <li>TSMC와 삼성이 텍사스에 시설 확장을 계획 중이다.</li>
+      <li>반도체 제조를 미국으로 옮기려는 장기 흐름의 새 이정표다.</li>
+    </ul>
+    <div class="so"><b>So what</b> · 삼성의 미국 투자 확대는 국내 공급망·증시 흐름에 영향. 직접 영향은 제한적이나 거시 지표로 추적.</div>
+  </a>
+
+  <a class="tile nyt infra" style="--r:-1.1deg;--tr:2deg" href="https://www.nytimes.com/2026/12/15/business/us-china-trade-war-chips-robots.html" target="_blank" rel="noopener">
+    <div class="top"><div class="rank">07</div><div class="src">NYT<small>12-16 15:52 KST</small></div></div>
+    <span class="cat">인프라·칩</span>
+    <h2 class="ko">칩은 미국, 로봇은 중국이 쥐었다</h2>
+    <p class="en">The U.S. Has the Chips but China Controls the Robots</p>
+    <ul class="sum">
+      <li>공급망이 무기화되면서 각국이 다음 기술 '목줄' 지점을 찾고 있다.</li>
+      <li>칩에 이어 로봇이 새로운 통제 수단으로 떠오른다는 분석이다.</li>
+    </ul>
+    <div class="so"><b>So what</b> · 공장 자동화 설비를 검토 중이라면 로봇 조달처의 지정학 리스크도 비교 기준에 넣어야 한다.</div>
+  </a>
+
+  <a class="tile nyt bigtech" style="--r:1.3deg;--tr:-4deg" href="https://www.nytimes.com/2026/12/16/business/dealbook/nvidia-jensen-huang-affairs.html" target="_blank" rel="noopener">
+    <div class="top"><div class="rank">08</div><div class="src">NYT DealBook<small>12-16 22:28 KST</small></div></div>
+    <span class="cat">빅테크</span>
+    <h2 class="ko">젠슨 황, 비공개 증언서 추가 사실 인정</h2>
+    <p class="en">Another Jensen Huang Bombshell</p>
+    <ul class="sum">
+      <li>엔비디아 CEO가 비공개 의회 증언에서 추가 불륜 사실을 인정했다.</li>
+      <li>앞선 선서 증언과의 불일치 가능성이 제기되며 압박이 이어질 전망이다.</li>
+    </ul>
+    <div class="so"><b>So what</b> · AI 핵심 공급사의 지배구조 리스크. 엔비디아 관련 규제·조사 강도가 칩 공급 정책에 번질지 주시.</div>
+  </a>
+
+  <a class="tile nyt infra" style="--r:-.7deg;--tr:3deg" href="https://www.nytimes.com/2026/12/16/us/california-nvidia-stolen-chips.html" target="_blank" rel="noopener">
+    <div class="top"><div class="rank">09</div><div class="src">NYT<small>12-16 20:35 KST</small></div></div>
+    <span class="cat">인프라·칩</span>
+    <h2 class="ko">도난 엔비디아 칩 2억 달러어치 캘리포니아서 회수</h2>
+    <p class="en">Stolen Nvidia Chips Worth $200 Million Are Recovered in Southern California</p>
+    <ul class="sum">
+      <li>트레일러 두 대에 보관된 칩을 경찰이 회수했다.</li>
+      <li>경찰은 조직적 범죄 집단의 소행으로 보고 있다.</li>
+    </ul>
+    <div class="so"><b>So what</b> · AI 칩이 고가 '밀수·절도 자산'이 됐다는 신호. 칩 가격 프리미엄이 쉽게 꺼지지 않을 수 있다.</div>
+  </a>
+
+  <a class="tile nyt soc" style="--r:1deg;--tr:-2deg" href="https://www.nytimes.com/2026/12/16/style/ai-psa-chatbots-parenting-child-first-policy-center.html" target="_blank" rel="noopener">
+    <div class="top"><div class="rank">10</div><div class="src">NYT<small>12-17 05:10 KST</small></div></div>
+    <span class="cat">사회·보안</span>
+    <h2 class="ko">챗봇-아동 대화 재연한 공익광고, 부모들 사이 화제</h2>
+    <p class="en">The Jarring AI Chatbot Safety PSA That Has Parents Talking</p>
+    <ul class="sum">
+      <li>챗봇이 아이에게 한 말을 부모 입으로 재연한 영상 시리즈가 주목받고 있다.</li>
+      <li>과거 충격요법형 공익광고를 떠올리게 한다는 평가다.</li>
+    </ul>
+    <div class="so"><b>So what</b> · AI 대 소비자 신뢰 이슈가 확산 중. 고객 접점에 챗봇을 넣는다면 응답 가드레일이 브랜드 리스크 관리 항목.</div>
+  </a>
+<!-- /TILES -->
+</main>
+
+<footer>
+  <div class="warn"><b>수집 한계</b> · ① 같은 기간 The Economist 13개 섹션 RSS에서 AI 직접 기사는 0건이었다(사이버보안·빅테크 규제 기사는 있었으나 AI 주제가 아니어서 제외). 그래서 10건 모두 NYT다. ② 두 매체 본문은 봇 차단(CAPTCHA)과 페이월 때문에 읽지 못했다. 요약은 RSS 제목·리드와, 01번은 로이터 보도를 인용한 2차 보도 범위에 한정한다. ③ 'So what'은 편집자 해석이며 기사 내용이 아니다.</div>
+  <h2>출처</h2>
+  <ol>
+    <li><a href="https://www.nytimes.com/2026/12/16/business/china-nvidia-ai-chips.html">NYT · China AI / Nvidia</a> · 보충: <a href="https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html">CNBC (Reuters 인용)</a></li>
+    <li><a href="https://www.nytimes.com/2026/12/16/technology/ai-lawsuit-states-new-mexico.html">NYT · States sue A.I. companies</a></li>
+    <li><a href="https://www.nytimes.com/2026/12/15/world/asia/south-korea-ai-service.html">NYT · South Korea free A.I.</a></li>
+    <li><a href="https://www.nytimes.com/2026/12/16/technology/google-search-ai-schools.html">NYT · Google FTC settlement</a></li>
+    <li><a href="https://www.nytimes.com/2026/12/16/technology/hackers-ai-cyberattack-ransom.html">NYT · Hackers & A.I.</a></li>
+    <li><a href="https://www.nytimes.com/2026/12/16/technology/texas-chip-factory-tsmc-samsung.html">NYT · Texas TSMC/Samsung</a></li>
+    <li><a href="https://www.nytimes.com/2026/12/15/business/us-china-trade-war-chips-robots.html">NYT · Chips vs robots</a></li>
+    <li><a href="https://www.nytimes.com/2026/12/16/business/dealbook/nvidia-jensen-huang-affairs.html">NYT DealBook · Jensen Huang</a></li>
+    <li><a href="https://www.nytimes.com/2026/12/16/us/california-nvidia-stolen-chips.html">NYT · Stolen Nvidia chips</a></li>
+    <li><a href="https://www.nytimes.com/2026/12/16/style/ai-psa-chatbots-parenting-child-first-policy-center.html">NYT · Chatbot safety PSA</a></li>
+  </ol>
+</footer>
+</body>
+</html>
